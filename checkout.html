@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audiophile | Checkout</title>
+    <!-- Font Awesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="container flex-nav">
+            <button class="hamburger-menu" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+            <a href="index.html" class="logo">audiophile</a>
+            <nav class="desktop-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="category.html?category=headphones">Headphones</a></li>
+                    <li><a href="category.html?category=speakers">Speakers</a></li>
+                    <li><a href="category.html?category=earphones">Earphones</a></li>
+                </ul>
+            </nav>
+            <button class="cart-btn" aria-label="Cart">
+                <i class="fa-solid fa-cart-shopping"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+        <a href="#" id="go-back" class="go-back-btn">Go Back</a>
+
+        <div class="checkout-layout">
+            <section class="checkout-form-section">
+                <h1>Checkout</h1>
+                <form id="checkout-form" novalidate>
+                    <fieldset>
+                        <legend class="sub-title">Billing Details</legend>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <div class="label-row">
+                                    <label for="name">Name</label>
+                                    <span class="error-msg" id="name-error"></span>
+                                </div>
+                                <input type="text" id="name" name="name" placeholder="Alexei Ward">
+                            </div>
+                            <div class="form-group">
+                                <div class="label-row">
+                                    <label for="email">Email Address</label>
+                                    <span class="error-msg" id="email-error"></span>
+                                </div>
+                                <input type="email" id="email" name="email" placeholder="alexei@mail.com">
+                            </div>
+                            <div class="form-group">
+                                <div class="label-row">
+                                    <label for="phone">Phone Number</label>
+                                    <span class="error-msg" id="phone-error"></span>
+                                </div>
+                                <input type="tel" id="phone" name="phone" placeholder="+1 202-555-0136">
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend class="sub-title">Shipping Info</legend>
+                        <div class="form-group full-width">
+                            <div class="label-row">
+                                <label for="address">Your Address</label>
+                                <span class="error-msg" id="address-error"></span>
+                            </div>
+                            <input type="text" id="address" name="address" placeholder="1137 Williams Avenue">
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <div class="label-row">
+                                    <label for="zip">ZIP Code</label>
+                                    <span class="error-msg" id="zip-error"></span>
+                                </div>
+                                <input type="text" id="zip" name="zip" placeholder="10001">
+                            </div>
+                            <div class="form-group">
+                                <div class="label-row">
+                                    <label for="city">City</label>
+                                    <span class="error-msg" id="city-error"></span>
+                                </div>
+                                <input type="text" id="city" name="city" placeholder="New York">
+                            </div>
+                            <div class="form-group">
+                                <div class="label-row">
+                                    <label for="country">Country</label>
+                                    <span class="error-msg" id="country-error"></span>
+                                </div>
+                                <input type="text" id="country" name="country" placeholder="United States">
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend class="sub-title">Payment Details</legend>
+                        <div class="form-grid payment-grid">
+                            <div class="payment-label">
+                                <label>Payment Method</label>
+                            </div>
+                            <div class="payment-methods">
+                                <label class="radio-label">
+                                    <input type="radio" name="payment" value="e-money" checked>
+                                    <span class="radio-custom"></span>
+                                    e-Money
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="payment" value="cash">
+                                    <span class="radio-custom"></span>
+                                    Cash on Delivery
+                                </label>
+                            </div>
+                        </div>
+
+                        <div id="emoney-fields" class="form-grid">
+                            <div class="form-group">
+                                <div class="label-row">
+                                    <label for="emoney-num">e-Money Number</label>
+                                    <span class="error-msg" id="emoney-num-error"></span>
+                                </div>
+                                <input type="text" id="emoney-num" name="emoney-num" placeholder="238521993">
+                            </div>
+                            <div class="form-group">
+                                <div class="label-row">
+                                    <label for="emoney-pin">e-Money PIN</label>
+                                    <span class="error-msg" id="emoney-pin-error"></span>
+                                </div>
+                                <input type="text" id="emoney-pin" name="emoney-pin" placeholder="6891">
+                            </div>
+                        </div>
+                    </fieldset>
+                </form>
+            </section>
+
+            <section class="checkout-summary">
+                <h2>Summary</h2>
+                <div id="summary-items" class="summary-items">
+                </div>
+
+                <div class="summary-totals">
+                    <div class="total-row">
+                        <span>Total</span>
+                        <strong id="summary-total">$0</strong>
+                    </div>
+                    <div class="total-row">
+                        <span>Shipping</span>
+                        <strong id="summary-shipping">$50</strong>
+                    </div>
+                    <div class="total-row">
+                        <span>VAT (INCLUDED)</span>
+                        <strong id="summary-vat">$0</strong>
+                    </div>
+                    <div class="total-row grand-total">
+                        <span>Grand Total</span>
+                        <strong id="summary-grand-total" class="grand-total-val">$0</strong>
+                    </div>
+                </div>
+                <button type="submit" form="checkout-form" class="btn btn-primary btn-full">Continue & Pay</button>
+            </section>
+        </div>
+    </main>
+
+    <div id="success-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-icon"><i class="fa-solid fa-check"></i></div>
+            <h2>Thank you<br>for your order</h2>
+            <p>You will receive an email confirmation shortly.</p>
+
+            <div class="modal-summary">
+                <div class="modal-items" id="modal-items-container">
+                </div>
+                <div class="modal-grand-total">
+                    <span>Grand Total</span>
+                    <strong id="modal-total-val">$0</strong>
+                </div>
+            </div>
+
+            <a href="index.html" class="btn btn-primary btn-full" id="back-home-btn">Back to Home</a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container footer-content">
+            <p class="footer-desc">Audiophile is an all in one stop to fulfill your audio needs. We're a small team of
+                music lovers and sound specialists who are devoted to helping you get the most out of personal audio.
+                Come and visit our demo facility - we’re open 7 days a week.</p>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Audiophile. All rights reserved.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-facebook-square"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/checkout.js"></script>
+</body>
+
+</html>
